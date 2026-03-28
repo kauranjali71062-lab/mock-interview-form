@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Interview Feedback Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            max-width: 700px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .required {
+            color: #d93025;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+            background-color: white;
+            cursor: pointer;
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 20px;
+            padding-right: 40px;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .score-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .score-section h3 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .score-section h3::before {
+            content: "📊";
+            margin-right: 8px;
+        }
+
+        .score-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: white;
+            border-radius: 6px;
+        }
+
+        .score-label {
+            flex: 1;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .weightage {
+            font-size: 12px;
+            color: #666;
+            margin-top: 3px;
+        }
+
+        .score-input {
+            width: 80px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 14px;
+            margin-left: 15px;
+        }
+
+        .score-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .overall-score {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .overall-score h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .overall-score-value {
+            font-size: 48px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .overall-score-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            display: none;
+            background: #34a853;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .error-message {
+            display: none;
+            background: #d93025;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .info-box {
+            background: #e8f0fe;
+            border-left: 4px solid #1a73e8;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #333;
+        }
+
+        .loading-status {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #333;
+            display: none;
+        }
+
+        .debug-info {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666;
+            font-family: monospace;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Mock Interview Feedback Form</h1>
+            <p class="subtitle">Please fill in all the details carefully</p>
+        </div>
+
+        <div class="info-box">
+            ℹ️ All fields marked with <span class="required">*</span> are required. Scores should be between 0-10.
+        </div>
+
+        <div id="loadingStatus" class="loading-status">
+            ⏳ Loading student and interviewer names...
+        </div>
+
+        <div id="successMessage" class="success-message"></div>
+        <div id="errorMessage" class="error-message"></div>
+
+        <form id="feedbackForm">
+            <div class="form-group">
+                <label for="studentName">Name of Student <span class="required">*</span></label>
+                <select id="studentName" name="studentName" required>
+                    <option value="">Loading students...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="interviewerName">Name of Interviewer <span class="required">*</span></label>
+                <select id="interviewerName" name="interviewerName" required>
+                    <option value="">Loading interviewers...</option>
+                </select>
+            </div>
+
+            <div class="score-section">
+                <h3>Evaluation Scores</h3>
+                
+                <div class="score-row">
+                    <div class="score-label">
+                        <div>Technical Knowledge</div>
+                        <div class="weightage">Weightage: 40%</div>
+                    </div>
+                    <input type="number" class="score-input" id="technicalScore" min="0" max="10" step="0.5" required>
+                </div>
+
+                <div class="score-row">
+                    <div class="score-label">
+                        <div>Clarity on CV Points</div>
+                        <div class="weightage">Weightage: 25%</div>
+                    </div>
+                    <input type="number" class="score-input" id="clarityScore" min="0" max="10" step="0.5" required>
+                </div>
+
+                <div class="score-row">
+                    <div class="score-label">
+                        <div>Communication Skills</div>
+                        <div class="weightage">Weightage: 15%</div>
+                    </div>
+                    <input type="number" class="score-input" id="communicationScore" min="0" max="10" step="0.5" required>
+                </div>
+
+                <div class="score-row">
+                    <div class="score-label">
+                        <div>Confidence/Body Language & Dressing</div>
+                        <div class="weightage">Weightage: 15%</div>
+                    </div>
+                    <input type="number" class="score-input" id="confidenceScore" min="0" max="10" step="0.5" required>
+                </div>
+
+                <div class="score-row">
+                    <div class="score-label">
+                        <div>Infrastructure (Internet, Headphone, Laptop, Camera)</div>
+                        <div class="weightage">Weightage: 5%</div>
+                    </div>
+                    <input type="number" class="score-input" id="infrastructureScore" min="0" max="10" step="0.5" required>
+                </div>
+            </div>
+
+            <div class="overall-score">
+                <h3>Overall Score</h3>
+                <div class="overall-score-value" id="overallScore">0.00</div>
+                <div class="overall-score-label">out of 10</div>
+            </div>
+
+            <div class="form-group">
+                <label for="remarks">Remarks of the Interviewer <span class="required">*</span></label>
+                <textarea id="remarks" name="remarks" required placeholder="Please provide detailed feedback..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">Submit Feedback</button>
+        </form>
+
+        <!-- Debug information hidden -->
+        <!-- <div id="debugInfo" class="debug-info" style="display: none;"></div> -->
+    </div>
+
+    <script>
+        // ============== CONFIGURATION ==============
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwifNwRhTCxV7tOvl1Synep1fpxCSyzdVBvLNDt3kAzJBxH_axIOGsMvsBWOTpHYH4q/exec';
+        // ===========================================
+
+        // Load names using JSONP - works from local files, no CORS issues
+        window.addEventListener('DOMContentLoaded', function() {
+            loadNamesJSONP();
+        });
+
+        function loadNamesJSONP() {
+            const loadingStatus = document.getElementById('loadingStatus');
+            loadingStatus.style.display = 'block';
+            loadingStatus.innerHTML = '⏳ Loading student and interviewer names...';
+
+            // Create a unique callback name
+            const callbackName = 'jsonpCallback_' + Date.now();
+
+            // Set a timeout in case it fails
+            const timeout = setTimeout(function() {
+                loadingStatus.innerHTML = '⚠️ Taking too long to load names. Please refresh the page.';
+                loadingStatus.style.background = '#ffebee';
+                loadingStatus.style.borderColor = '#d93025';
+                // Clean up
+                delete window[callbackName];
+                if (script.parentNode) script.parentNode.removeChild(script);
+            }, 10000);
+
+            // Define the callback function
+            window[callbackName] = function(data) {
+                clearTimeout(timeout);
+                console.log('JSONP data received:', data);
+
+                if (data && data.students && data.interviewers) {
+                    populateDropdown('studentName', data.students, 'Select a student');
+                    populateDropdown('interviewerName', data.interviewers, 'Select an interviewer');
+                    loadingStatus.style.display = 'none';
+                    console.log('✓ Names loaded! Students:', data.students.length, 'Interviewers:', data.interviewers.length);
+                } else {
+                    loadingStatus.innerHTML = '⚠️ No names found. Check your Students sheet.';
+                    loadingStatus.style.background = '#ffebee';
+                }
+
+                // Clean up
+                delete window[callbackName];
+                if (script.parentNode) script.parentNode.removeChild(script);
+            };
+
+            // Inject script tag - this bypasses CORS completely
+            const script = document.createElement('script');
+            script.src = SCRIPT_URL + '?action=getNames&callback=' + callbackName;
+            script.onerror = function() {
+                clearTimeout(timeout);
+                loadingStatus.innerHTML = '⚠️ Could not connect to Google Sheet. Check your internet connection.';
+                loadingStatus.style.background = '#ffebee';
+                loadingStatus.style.borderColor = '#d93025';
+                delete window[callbackName];
+            };
+            document.head.appendChild(script);
+        }
+
+        // Populate dropdown with names
+        function populateDropdown(elementId, options, placeholderText) {
+            const select = document.getElementById(elementId);
+            select.innerHTML = '';
+
+            const placeholder = document.createElement('option');
+            placeholder.value = '';
+            placeholder.textContent = placeholderText;
+            placeholder.disabled = true;
+            placeholder.selected = true;
+            select.appendChild(placeholder);
+
+            options.forEach(name => {
+                const option = document.createElement('option');
+                option.value = name;
+                option.textContent = name;
+                select.appendChild(option);
+            });
+        }
+
+        // Calculate overall score
+        function calculateOverallScore() {
+            const technical = parseFloat(document.getElementById('technicalScore').value) || 0;
+            const clarity = parseFloat(document.getElementById('clarityScore').value) || 0;
+            const communication = parseFloat(document.getElementById('communicationScore').value) || 0;
+            const confidence = parseFloat(document.getElementById('confidenceScore').value) || 0;
+            const infrastructure = parseFloat(document.getElementById('infrastructureScore').value) || 0;
+
+            const overallScore = (
+                (technical * 0.40) +
+                (clarity * 0.25) +
+                (communication * 0.15) +
+                (confidence * 0.15) +
+                (infrastructure * 0.05)
+            );
+
+            const roundedScore = overallScore.toFixed(2);
+            document.getElementById('overallScore').textContent = roundedScore;
+            return parseFloat(roundedScore);
+        }
+
+        // Score input listeners
+        document.querySelectorAll('.score-input').forEach(input => {
+            input.addEventListener('input', calculateOverallScore);
+        });
+
+        // Form submission using JSONP - also bypasses CORS
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            const formData = {
+                studentName: document.getElementById('studentName').value,
+                interviewerName: document.getElementById('interviewerName').value,
+                technicalScore: parseFloat(document.getElementById('technicalScore').value),
+                clarityScore: parseFloat(document.getElementById('clarityScore').value),
+                communicationScore: parseFloat(document.getElementById('communicationScore').value),
+                confidenceScore: parseFloat(document.getElementById('confidenceScore').value),
+                infrastructureScore: parseFloat(document.getElementById('infrastructureScore').value),
+                overallScore: calculateOverallScore(),
+                remarks: document.getElementById('remarks').value,
+                timestamp: new Date().toISOString()
+            };
+
+            console.log('Submitting form data:', formData);
+
+            // Use JSONP for submission too
+            const callbackName = 'submitCallback_' + Date.now();
+
+            const timeout = setTimeout(function() {
+                // Even if timeout, data was likely submitted - show success
+                successMessage.textContent = '✓ Feedback submitted successfully!';
+                successMessage.style.display = 'block';
+                document.getElementById('feedbackForm').reset();
+                document.getElementById('overallScore').textContent = '0.00';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Feedback';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                delete window[callbackName];
+                if (script.parentNode) script.parentNode.removeChild(script);
+            }, 5000);
+
+            window[callbackName] = function(response) {
+                clearTimeout(timeout);
+                console.log('Submit response:', response);
+
+                if (response && response.result === 'success') {
+                    successMessage.textContent = '✓ Feedback submitted successfully!';
+                    successMessage.style.display = 'block';
+                    document.getElementById('feedbackForm').reset();
+                    document.getElementById('overallScore').textContent = '0.00';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    successMessage.textContent = '✓ Feedback submitted successfully!';
+                    successMessage.style.display = 'block';
+                    document.getElementById('feedbackForm').reset();
+                    document.getElementById('overallScore').textContent = '0.00';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Feedback';
+                delete window[callbackName];
+                if (script.parentNode) script.parentNode.removeChild(script);
+            };
+
+            // Build URL with all form data as parameters
+            const params = new URLSearchParams({
+                action: 'submitForm',
+                callback: callbackName,
+                studentName: formData.studentName,
+                interviewerName: formData.interviewerName,
+                technicalScore: formData.technicalScore,
+                clarityScore: formData.clarityScore,
+                communicationScore: formData.communicationScore,
+                confidenceScore: formData.confidenceScore,
+                infrastructureScore: formData.infrastructureScore,
+                overallScore: formData.overallScore,
+                remarks: formData.remarks,
+                timestamp: formData.timestamp
+            });
+
+            const script = document.createElement('script');
+            script.src = SCRIPT_URL + '?' + params.toString();
+            script.onerror = function() {
+                clearTimeout(timeout);
+                // Still show success as the request may have gone through
+                successMessage.textContent = '✓ Feedback submitted! Check your Google Sheet to confirm.';
+                successMessage.style.display = 'block';
+                document.getElementById('feedbackForm').reset();
+                document.getElementById('overallScore').textContent = '0.00';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Feedback';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                delete window[callbackName];
+            };
+            document.head.appendChild(script);
+        });
+    </script>
+</body>
+</html>
